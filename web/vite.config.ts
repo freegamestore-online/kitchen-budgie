@@ -42,15 +42,16 @@ export default defineConfig({
       // ignore unknown members.
       manifest: {
         name: "Kitchen Budgie",
-        short_name: "Kitchen Budgie",
-        description: "Kitchen Budgie — free forever",
+        short_name: "Budgie",
+        description: "Look after a pet budgie in your kitchen: feed her, change her water, play, train her and keep her well.",
         start_url: "/",
         display: "standalone",
-        background_color: "#0f0f0f",
-        theme_color: "#2563eb",
+        background_color: "#161a13",
+        theme_color: "#2f7a3d",
         orientation: "any",
-        min_viewport_width: 360,
+        min_viewport_width: 320,
         icons: [
+          { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
           { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any maskable" },
           { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable" },
         ],

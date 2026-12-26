@@ -14,7 +14,7 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-  --font-display: "Manrope", system-ui, sans-serif;
+  --font-display: "Fraunces", "Manrope", system-ui, sans-serif;
 }
 
 :root {

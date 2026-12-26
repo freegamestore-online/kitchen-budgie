@@ -547,12 +547,16 @@ export function drawBird(g: Ctx, art: BirdArt, q: Pose) {
   g.translate(0, 58);
   g.scale(1 + q.squash * 0.08, 1 - q.squash * 0.1);
 
+  // A beat swings the wing from high, through edge on, to low.
+  const lean = Math.max(0, q.lean);
+  const swing = 0.16 - q.flap * 0.84;
+  const beat = Math.abs(swing) < 0.14 ? (swing < 0 ? -0.14 : 0.14) : swing;
   if (q.open > 0.05) {
     // Far wing.
     g.save();
     g.translate(8, -92);
-    g.rotate(0.35 + q.flap * 0.75);
-    g.scale(q.open * 0.92, 0.95 * q.open);
+    g.rotate(0.2 - lean * 0.55 - q.flap * 0.18);
+    g.scale(q.open * 0.92, 0.95 * q.open * beat);
     stamp(g, art.open);
     g.restore();
   }
@@ -590,6 +594,16 @@ export function drawBird(g: Ctx, art: BirdArt, q: Pose) {
     g.restore();
   }
 
+  // The near wing opens behind her head, so her face shows through every beat.
+  if (q.open > 0.05) {
+    g.save();
+    g.translate(-10, -82);
+    g.rotate(-0.12 - lean * 0.62 - q.flap * 0.18);
+    g.scale(q.open, q.open * beat);
+    stamp(g, art.open);
+    g.restore();
+  }
+
   g.save();
   g.translate(4 + q.hx, -106 + q.hy + q.fluff * 7);
   g.rotate(q.head);
@@ -599,14 +613,6 @@ export function drawBird(g: Ctx, art: BirdArt, q: Pose) {
   face(g, art, q);
   g.restore();
 
-  if (q.open > 0.05) {
-    g.save();
-    g.translate(-6, -88);
-    g.rotate(0.05 + q.flap * 0.95);
-    g.scale(q.open, q.open);
-    stamp(g, art.open);
-    g.restore();
-  }
   g.restore();
   g.restore();
 }
